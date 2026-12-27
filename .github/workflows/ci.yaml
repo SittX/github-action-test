@@ -6,7 +6,6 @@ on:
   push:
     branches: [master]
 
-
 # Each workflow can have multiple jobs. Each job will be run by a separate runner
 jobs:
   test:
@@ -20,3 +19,28 @@ jobs:
           node-version: 22
       - name: Run the tests
         run: node --test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{steps.deployment.outputs.page_url}}
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@v6
+      - name: Keep only the websites
+        run: |
+            mkdir public
+            cp index.html script.js public/
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
