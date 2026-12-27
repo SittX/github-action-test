@@ -2,7 +2,9 @@ const items = [
   "Keep shipping small wins.",
   "Simplicity beats cleverness.",
   "Test your assumptions early.",
-  "Readable code is a gift."
+  "Readable code is a gift.",
+  "Code still you make it",
+  "What is life?"
 ];
 
 function generateText(index, list = items) {
