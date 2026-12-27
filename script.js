@@ -10,7 +10,7 @@ function generateText(index, list = items) {
     return "No text for now";
   }
 
-  return list[index] || "No text for now";
+  return list[index + 1] || "No text for now";
 }
 
 function initGenerator() {
