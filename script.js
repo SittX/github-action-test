@@ -17,5 +17,5 @@ button.addEventListener("click", () => {
 });
 
 function generateText(index) {
-  return items[index] || "No text for now";
+  return items[index + 1] || "No text for now";
 }
